@@ -13,10 +13,10 @@ namespace System.Diagnostics.Eventing.Reader
     public sealed class EventOpcode
     {
         private readonly int _value;
-        private string _name;
-        private string _displayName;
+        private string? _name;
+        private string? _displayName;
         private bool _dataReady;
-        private readonly ProviderMetadata _pmReference;
+        private readonly ProviderMetadata? _pmReference;
         private readonly object _syncObject;
 
         internal EventOpcode(int value, ProviderMetadata pmReference)
@@ -26,7 +26,7 @@ namespace System.Diagnostics.Eventing.Reader
             _syncObject = new object();
         }
 
-        internal EventOpcode(string name, int value, string displayName)
+        internal EventOpcode(string name, int value, string? displayName)
         {
             _value = value;
             _name = name;
@@ -43,7 +43,7 @@ namespace System.Diagnostics.Eventing.Reader
                     return;
 
                 // Get the data
-                IEnumerable<EventOpcode> result = _pmReference.Opcodes;
+                IEnumerable<EventOpcode> result = _pmReference!.Opcodes;
                 // Set the names and display names to null
                 _name = null;
                 _displayName = null;
@@ -61,7 +61,7 @@ namespace System.Diagnostics.Eventing.Reader
             }
         } // End Prepare Data
 
-        public string Name
+        public string? Name
         {
             get
             {
@@ -78,7 +78,7 @@ namespace System.Diagnostics.Eventing.Reader
             }
         }
 
-        public string DisplayName
+        public string? DisplayName
         {
             get
             {

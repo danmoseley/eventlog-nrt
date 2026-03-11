@@ -14,6 +14,6 @@ namespace System.Diagnostics
             Entry = entry;
         }
 
-        public EventLogEntry Entry { get; }
+        public EventLogEntry? Entry { get; }
     }
 }
