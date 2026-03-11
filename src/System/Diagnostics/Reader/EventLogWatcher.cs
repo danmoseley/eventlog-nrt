@@ -12,27 +12,27 @@ namespace System.Diagnostics.Eventing.Reader
     /// </summary>
     public class EventLogWatcher : IDisposable
     {
-        public event EventHandler<EventRecordWrittenEventArgs> EventRecordWritten;
+        public event EventHandler<EventRecordWrittenEventArgs>? EventRecordWritten;
 
         private readonly EventLogQuery _eventQuery;
-        private readonly EventBookmark _bookmark;
+        private readonly EventBookmark? _bookmark;
         private readonly bool _readExistingEvents;
 
-        private EventLogHandle _handle;
+        private EventLogHandle? _handle;
         private readonly IntPtr[] _eventsBuffer;
         private int _numEventsInBuffer;
         private bool _isSubscribing;
         private int _callbackThreadId;
-        private AutoResetEvent _subscriptionWaitHandle;
-        private AutoResetEvent _unregisterDoneHandle;
-        private RegisteredWaitHandle _registeredWaitHandle;
+        private AutoResetEvent? _subscriptionWaitHandle;
+        private AutoResetEvent? _unregisterDoneHandle;
+        private RegisteredWaitHandle? _registeredWaitHandle;
 
         /// <summary>
         /// Maintains cached display / metadata information returned from
         /// EventRecords that were obtained from this reader.
         /// </summary>
         private readonly ProviderMetadataCachedInformation cachedMetadataInformation;
-        private EventLogException asyncException;
+        private EventLogException? asyncException;
 
         public EventLogWatcher(string path)
             : this(new EventLogQuery(path, PathType.LogName), null, false)
@@ -44,12 +44,12 @@ namespace System.Diagnostics.Eventing.Reader
         {
         }
 
-        public EventLogWatcher(EventLogQuery eventQuery, EventBookmark bookmark)
+        public EventLogWatcher(EventLogQuery eventQuery, EventBookmark? bookmark)
             : this(eventQuery, bookmark, false)
         {
         }
 
-        public EventLogWatcher(EventLogQuery eventQuery, EventBookmark bookmark, bool readExistingEvents)
+        public EventLogWatcher(EventLogQuery eventQuery, EventBookmark? bookmark, bool readExistingEvents)
         {
             ArgumentNullException.ThrowIfNull(eventQuery);
 
@@ -202,7 +202,7 @@ namespace System.Diagnostics.Eventing.Reader
                 false);
         }
 
-        internal void SubscribedEventsAvailableCallback(object state, bool timedOut)
+        internal void SubscribedEventsAvailableCallback(object? state, bool timedOut)
         {
             _callbackThreadId = Environment.CurrentManagedThreadId;
             try
@@ -233,7 +233,7 @@ namespace System.Diagnostics.Eventing.Reader
 
                 try
                 {
-                    results = NativeWrapper.EvtNext(_handle, _eventsBuffer.Length, _eventsBuffer, 0, 0, ref _numEventsInBuffer);
+                    results = NativeWrapper.EvtNext(_handle!, _eventsBuffer.Length, _eventsBuffer, 0, 0, ref _numEventsInBuffer);
 
                     if (!results)
                     {

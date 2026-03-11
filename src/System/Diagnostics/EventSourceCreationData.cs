@@ -24,13 +24,13 @@ namespace System.Diagnostics
 
         public string MachineName { get; set; } = ".";
 
-        public string Source { get; set; }
+        public string Source { get; set; } = null!;
 
-        public string MessageResourceFile { get; set; }
+        public string? MessageResourceFile { get; set; }
 
-        public string ParameterResourceFile { get; set; }
+        public string? ParameterResourceFile { get; set; }
 
-        public string CategoryResourceFile { get; set; }
+        public string? CategoryResourceFile { get; set; }
 
         public int CategoryCount
         {

@@ -62,11 +62,11 @@ namespace System.Diagnostics.Eventing.Reader
         {
         }
 
-        public EventLogReader(EventLogQuery eventQuery, EventBookmark bookmark)
+        public EventLogReader(EventLogQuery eventQuery, EventBookmark? bookmark)
         {
             ArgumentNullException.ThrowIfNull(eventQuery);
 
-            string logfile = null;
+            string? logfile = null;
             if (eventQuery.ThePathType == PathType.FilePath)
                 logfile = eventQuery.Path;
 
@@ -149,12 +149,12 @@ namespace System.Diagnostics.Eventing.Reader
             return true;
         }
 
-        public EventRecord ReadEvent()
+        public EventRecord? ReadEvent()
         {
             return ReadEvent(TimeSpan.MaxValue);
         }
 
-        public EventRecord ReadEvent(TimeSpan timeout)
+        public EventRecord? ReadEvent(TimeSpan timeout)
         {
             if (_isEof)
                 throw new InvalidOperationException();
