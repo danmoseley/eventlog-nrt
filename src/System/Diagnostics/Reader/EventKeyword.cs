@@ -11,11 +11,11 @@ namespace System.Diagnostics.Eventing.Reader
     /// </summary>
     public sealed class EventKeyword
     {
-        private string _name;
-        private string _displayName;
+        private string? _name;
+        private string? _displayName;
         private bool _dataReady;
-        private readonly ProviderMetadata _pmReference;
-        private readonly object _syncObject;
+        private readonly ProviderMetadata _pmReference = null!;
+        private readonly object _syncObject = null!;
 
         internal EventKeyword(long value, ProviderMetadata pmReference)
         {
@@ -24,7 +24,7 @@ namespace System.Diagnostics.Eventing.Reader
             _syncObject = new object();
         }
 
-        internal EventKeyword(string name, long value, string displayName)
+        internal EventKeyword(string name, long value, string? displayName)
         {
             Value = value;
             _name = name;
@@ -61,7 +61,7 @@ namespace System.Diagnostics.Eventing.Reader
             }
         }
 
-        public string Name
+        public string? Name
         {
             get
             {
@@ -72,7 +72,7 @@ namespace System.Diagnostics.Eventing.Reader
 
         public long Value { get; }
 
-        public string DisplayName
+        public string? DisplayName
         {
             get
             {

@@ -7,7 +7,7 @@ namespace System.Diagnostics
     {
         private int _categoryCount;
 
-        private EventSourceCreationData() { }
+        private EventSourceCreationData() { Source = string.Empty; LogName = string.Empty; }
 
         public EventSourceCreationData(string source, string logName)
         {
@@ -26,11 +26,11 @@ namespace System.Diagnostics
 
         public string Source { get; set; }
 
-        public string MessageResourceFile { get; set; }
+        public string? MessageResourceFile { get; set; }
 
-        public string ParameterResourceFile { get; set; }
+        public string? ParameterResourceFile { get; set; }
 
-        public string CategoryResourceFile { get; set; }
+        public string? CategoryResourceFile { get; set; }
 
         public int CategoryCount
         {

@@ -47,9 +47,9 @@ namespace System.Diagnostics.Eventing.Reader
         // The dummy sync object for the two contexts.
         private readonly object _syncObject;
 
-        private readonly string _server;
-        private readonly string _user;
-        private readonly string _domain;
+        private readonly string _server = null!;
+        private readonly string? _user;
+        private readonly string? _domain;
         private readonly SessionAuthentication _logOnType;
 
         // Setup the System Context, once for all the EventRecords.
@@ -88,11 +88,11 @@ namespace System.Diagnostics.Eventing.Reader
 
         public EventLogSession(string server)
             :
-            this(server, null, null, (SecureString)null, SessionAuthentication.Default)
+            this(server, null, null, (SecureString?)null, SessionAuthentication.Default)
         {
         }
 
-        public EventLogSession(string server, string domain, string user, SecureString password, SessionAuthentication logOnType)
+        public EventLogSession(string server, string? domain, string? user, SecureString? password, SessionAuthentication logOnType)
         {
             server ??= "localhost";
 
@@ -172,9 +172,9 @@ namespace System.Diagnostics.Eventing.Reader
 
                 do
                 {
-                    string s = NativeWrapper.EvtNextPublisherId(ProviderEnum, ref finish);
+                    string? s = NativeWrapper.EvtNextPublisherId(ProviderEnum, ref finish);
                     if (!finish)
-                        namesList.Add(s);
+                        namesList.Add(s!);
                 }
                 while (!finish);
 
@@ -192,9 +192,9 @@ namespace System.Diagnostics.Eventing.Reader
 
                 do
                 {
-                    string s = NativeWrapper.EvtNextChannelPath(channelEnum, ref finish);
+                    string? s = NativeWrapper.EvtNextChannelPath(channelEnum, ref finish);
                     if (!finish)
-                        namesList.Add(s);
+                        namesList.Add(s!);
                 }
                 while (!finish);
 
@@ -248,7 +248,7 @@ namespace System.Diagnostics.Eventing.Reader
             this.ClearLog(logName, null);
         }
 
-        public void ClearLog(string logName, string backupPath)
+        public void ClearLog(string logName, string? backupPath)
         {
             ArgumentNullException.ThrowIfNull(logName);
 
