@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace></RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseCompilerGeneratedDocXmlFile>false</UseCompilerGeneratedDocXmlFile>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);nullable</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+
+  <!-- EventLog source files -->
+  <ItemGroup>
+    <Compile Include="src\System\Diagnostics\*.cs" />
+    <Compile Include="src\System\Diagnostics\Reader\*.cs" />
+  </ItemGroup>
+
+  <!-- Common / Interop files -->
+  <ItemGroup>
+    <Compile Include="Common\Interop\Windows\Advapi32\*.cs" />
+    <Compile Include="Common\Interop\Windows\Kernel32\*.cs" />
+    <Compile Include="Common\Interop\Windows\Interop.Errors.cs" />
+    <Compile Include="Common\Interop\Windows\Interop.Libraries.cs" />
+    <Compile Include="Common\Interop\Windows\Interop.HRESULT_FROM_WIN32.cs" />
+    <Compile Include="Common\Microsoft\Win32\SafeHandles\SafeLibraryHandle.cs" />
+    <Compile Include="Common\System\Diagnostics\NetFrameworkUtils.cs" />
+    <Compile Include="Common\System\Obsoletions.cs" />
+    <Compile Include="Common\DisableRuntimeMarshalling.cs" />
+  </ItemGroup>
+
+  <!-- Generated SR shim (replaces runtime's custom resx tooling) -->
+  <ItemGroup>
+    <Compile Include="SR.cs" />
+  </ItemGroup>
+
+</Project>
