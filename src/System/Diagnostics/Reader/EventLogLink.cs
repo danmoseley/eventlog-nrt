@@ -12,9 +12,9 @@ namespace System.Diagnostics.Eventing.Reader
     /// </summary>
     public sealed class EventLogLink
     {
-        private string _channelName;
+        private string? _channelName;
         private bool _isImported;
-        private string _displayName;
+        private string? _displayName;
         private bool _dataReady;
         private readonly ProviderMetadata _pmReference;
         private readonly object _syncObject;
@@ -34,6 +34,7 @@ namespace System.Diagnostics.Eventing.Reader
             ChannelId = channelId;
 
             _dataReady = true;
+            _pmReference = null!;
             _syncObject = new object();
         }
 
@@ -70,7 +71,7 @@ namespace System.Diagnostics.Eventing.Reader
             }
         }
 
-        public string LogName
+        public string? LogName
         {
             get
             {
@@ -88,7 +89,7 @@ namespace System.Diagnostics.Eventing.Reader
             }
         }
 
-        public string DisplayName
+        public string? DisplayName
         {
             get
             {

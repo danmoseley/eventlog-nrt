@@ -11,8 +11,8 @@ namespace System.Diagnostics.Eventing.Reader
     /// </summary>
     public sealed class EventTask
     {
-        private string _name;
-        private string _displayName;
+        private string? _name;
+        private string? _displayName;
         private Guid _guid;
         private bool _dataReady;
         private readonly ProviderMetadata _pmReference;
@@ -32,6 +32,7 @@ namespace System.Diagnostics.Eventing.Reader
             _displayName = displayName;
             _guid = guid;
             _dataReady = true;
+            _pmReference = null!;
             _syncObject = new object();
         }
 
@@ -63,7 +64,7 @@ namespace System.Diagnostics.Eventing.Reader
             }
         }
 
-        public string Name
+        public string? Name
         {
             get
             {
@@ -74,7 +75,7 @@ namespace System.Diagnostics.Eventing.Reader
 
         public int Value { get; }
 
-        public string DisplayName
+        public string? DisplayName
         {
             get
             {

@@ -348,11 +348,11 @@ namespace Microsoft.Win32
         internal struct EvtRpcLogin
         {
             [MarshalAs(UnmanagedType.LPWStr)]
-            public string Server;
+            public string? Server;
             [MarshalAs(UnmanagedType.LPWStr)]
-            public string User;
+            public string? User;
             [MarshalAs(UnmanagedType.LPWStr)]
-            public string Domain;
+            public string? Domain;
             public CoTaskMemUnicodeSafeHandle Password;
             public int Flags;
 #if NET
@@ -443,8 +443,8 @@ namespace Microsoft.Win32
         [LibraryImport(Interop.Libraries.Wevtapi, SetLastError = true)]
         internal static partial EventLogHandle EvtQuery(
                             EventLogHandle session,
-                            [MarshalAs(UnmanagedType.LPWStr)] string path,
-                            [MarshalAs(UnmanagedType.LPWStr)] string query,
+                            [MarshalAs(UnmanagedType.LPWStr)] string? path,
+                            [MarshalAs(UnmanagedType.LPWStr)] string? query,
                             int flags);
 
         // SEEK
@@ -461,8 +461,8 @@ namespace Microsoft.Win32
         internal static partial EventLogHandle EvtSubscribe(
                             EventLogHandle session,
                             SafeWaitHandle signalEvent,
-                            [MarshalAs(UnmanagedType.LPWStr)] string path,
-                            [MarshalAs(UnmanagedType.LPWStr)] string query,
+                            [MarshalAs(UnmanagedType.LPWStr)] string? path,
+                            [MarshalAs(UnmanagedType.LPWStr)] string? query,
                             EventLogHandle bookmark,
                             IntPtr context,
                             IntPtr callback,
@@ -662,7 +662,7 @@ namespace Microsoft.Win32
         internal static partial bool EvtClearLog(
                             EventLogHandle session,
                             [MarshalAs(UnmanagedType.LPWStr)] string channelPath,
-                            [MarshalAs(UnmanagedType.LPWStr)] string targetFilePath,
+                            [MarshalAs(UnmanagedType.LPWStr)] string? targetFilePath,
                             int flags);
 
         // RENDERING
@@ -702,7 +702,7 @@ namespace Microsoft.Win32
         internal struct EvtStringVariant
         {
             [MarshalAs(UnmanagedType.LPWStr), FieldOffset(0)]
-            public string StringVal;
+            public string? StringVal;
             [FieldOffset(8)]
             public uint Count;
             [FieldOffset(12)]

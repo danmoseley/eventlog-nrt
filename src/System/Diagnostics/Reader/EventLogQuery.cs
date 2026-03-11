@@ -17,7 +17,7 @@ namespace System.Diagnostics.Eventing.Reader
         {
         }
 
-        public EventLogQuery(string path, PathType pathType, string query)
+        public EventLogQuery(string path, PathType pathType, string? query)
         {
             Session = EventLogSession.GlobalSession;
             Path = path;   // can be null
@@ -40,10 +40,10 @@ namespace System.Diagnostics.Eventing.Reader
 
         public bool ReverseDirection { get; set; }
 
-        internal string Path { get; }
+        internal string? Path { get; }
 
         internal PathType ThePathType { get; }
 
-        internal string Query { get; }
+        internal string? Query { get; }
     }
 }
